@@ -1,0 +1,25 @@
+def prim_mst(graph, names): n = len(graph)
+INF = float("inf") key = [INF] * n parent = [-1] * n used = [False] * n key[0] = 0
+total = 0 edges = []
+for _ in range(n): u = -1
+for v in range(n):
+if not used[v] and (u == -1 or key[v] < key[u]): u = v
+if u == -1 or key[u] == INF:
+raise ValueError("Graph is disconnected; MST does not exist.") used[u] = True
+if parent[u] != -1:
+edges.append((names[parent[u]], names[u], graph[parent[u]][u])) total += graph[parent[u]][u]
+for v in range(n): w = graph[u][v]
+if w > 0 and not used[v] and w < key[v]: key[v] = w
+parent[v] = u
+print("Edges in the Minimum Spanning Tree:") for a, b, w in edges:
+print(f"{a} -- {b} : distance {w}") print("Total MST distance:", total)
+if  name  == " main ":
+# Example campus: replace names and distances with your college data. names = ["Main Gate", "Library", "CSE Dept", "Admin", "Canteen"]
+INF = 0 # 0 means no direct edge graph = [
+[0, 4, 2, 0, 0],
+[4, 0, 1, 5, 0],
+[2, 1, 0, 8, 10],
+[0, 5, 8, 0, 2],
+[0, 0, 10, 2, 0]
+]
+prim_mst(graph, names)
