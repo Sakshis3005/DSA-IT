@@ -1,0 +1,26 @@
+def fractional_knapsack(items, capacity): 
+# Each item: (name, weight, profit)
+items = sorted(items, key=lambda x: x[2] / x[1], reverse=True) total_profit = 0.0
+chosen = []
+for name, weight, profit in items: 
+if capacity <= 0:
+break
+if weight <= capacity: 
+fraction = 1.0 capacity -= weight total_profit += profit
+else:
+fraction = capacity / weight
+total_profit += profit * fraction 
+capacity = 0
+chosen.append((name, fraction, profit * fraction)) 
+print("Selected parcels:")
+for name, fraction, earned in chosen:
+print(f"{name}: {fraction * 100:.1f}% taken, profit = {earned:.2f}") 
+print(f"Maximum profit = {total_profit:.2f}")
+return total_profit
+if  name  == " main ":
+# Example: (parcel name, weight, profit) parcels = [
+("A", 10, 60),
+("B", 20, 100),
+("C", 30, 120)
+]
+fractional_knapsack(parcels , 50)
