@@ -1,0 +1,21 @@
+def merge_sort(orders):
+# Each order is a tuple: (order_id, estimated_delivery_minutes) if len(orders) <= 1:
+return orders
+mid = len(orders) // 2
+left = merge_sort(orders[:mid]) right = merge_sort(orders[mid:]) return merge(left, right)
+def merge(left, right): result = []
+i = j = 0
+while i < len(left) and j < len(right):
+# Compare delivery time (tuple item at index 1). if left[i][1] <= right[j][1]:
+result.append(left[i]); i += 1 else:
+result.append(right[j]); j += 1 result.extend(left[i:]) result.extend(right[j:])
+return result
+if  name == " main ": orders = [
+("ORD104", 45),
+("ORD101", 20),
+("ORD103", 35),
+("ORD102", 15),
+("ORD105", 20)
+]
+sorted_orders = merge_sort(orders) print("Orders sorted by delivery time:") for order_id, minutes in sorted_orders:
+print(order_id, "->", minutes, "minutes")
